@@ -1,0 +1,387 @@
+<app-navbar></app-navbar>
+
+<!-- Hero Section -->
+<section class="bg-gradient-to-br from-primary via-[#1a0b5e] to-[#0a0350] pt-24 pb-16 min-h-screen flex items-center">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Hero Content -->
+      <div class="text-white space-y-6">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full text-sm">
+          <span class="text-secondary">★</span>
+          <span>#1 CBT Platform in Nigeria</span>
+        </div>
+        
+        <!-- Main Heading -->
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+          Ace Your <span class="text-secondary">WAEC</span> &<br>
+          <span class="text-secondary">JAMB</span> Exams
+        </h1>
+        
+        <!-- Subtitle -->
+        <p class="text-lg sm:text-xl text-gray-300 leading-relaxed">
+          Practice unlimited past questions. Track your progress. Study smarter with our AI-driven platform. 
+          <strong class="text-white">Completely free forever.</strong>
+        </p>
+        
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+          <a routerLink="/test-selection" class="btn-primary text-lg">
+            Take a Practice Test
+          </a>
+          <a routerLink="/register" class="btn-secondary">
+            Sign Up Free
+          </a>
+        </div>
+        
+        <!-- Stats -->
+        <div class="flex flex-wrap gap-6 pt-6 text-sm">
+          <div class="flex items-center gap-2">
+            <span class="text-green-400 text-xl">✓</span>
+            <span>100% Free</span>
+          </div>
+          <!-- <div class="flex items-center gap-2">
+            <span class="text-xl">👥</span>
+            <span>16k+ Students</span>
+          </div> -->
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📝</span>
+            <span>5k+ Questions</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Hero Image - Phone Mockup with Bounce Animation (Hidden on mobile) -->
+      <div class="hidden lg:flex justify-center items-center">
+        <div class="relative animate-bounce-slow">
+          <div class="bg-white rounded-3xl shadow-2xl p-4 w-80 transform hover:scale-105 transition-transform duration-300">
+            <!-- Phone Header -->
+            <div class="flex justify-between items-center mb-4">
+              <div class="flex items-center gap-2 bg-primary text-secondary px-3 py-1.5 rounded-full text-xs font-semibold">
+                <span>⚡</span>
+                <span>Current Quiz</span>
+              </div>
+              <div class="bg-secondary text-primary px-3 py-1.5 rounded-full text-xs font-semibold">
+                +5 Points
+              </div>
+            </div>
+            
+            <!-- Subject Badge -->
+            <div class="text-center mb-3">
+              <span class="bg-blue-100 text-blue-800 px-4 py-1.5 rounded-lg text-sm font-semibold">PHYSICS</span>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="bg-gray-200 rounded-full h-2 mb-4">
+              <div class="bg-secondary rounded-full h-2 w-3/4 transition-all duration-300"></div>
+            </div>
+            
+            <!-- Question Box -->
+            <div class="bg-gray-50 rounded-xl p-4 space-y-3 mb-4">
+              <p class="text-gray-800 text-sm font-medium leading-relaxed">
+                A body of mass 5kg moves with a velocity of 10m/s...
+              </p>
+              <div class="space-y-2">
+                <div class="flex items-center gap-3 text-gray-600 text-sm p-2.5 rounded-lg hover:bg-gray-100 cursor-pointer transition-colors">
+                  <span class="text-lg">○</span>
+                  <span>25 Joules</span>
+                </div>
+                <div class="flex items-center gap-3 text-primary text-sm p-2.5 rounded-lg bg-yellow-50 font-semibold cursor-pointer">
+                  <span class="text-lg">●</span>
+                  <span>250 Joules</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-600 text-sm p-2.5 rounded-lg hover:bg-gray-100 cursor-pointer transition-colors">
+                  <span class="text-lg">○</span>
+                  <span>50 Joules</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-600 text-sm p-2.5 rounded-lg hover:bg-gray-100 cursor-pointer transition-colors">
+                  <span class="text-lg">○</span>
+                  <span>500 Joules</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Timer Badge -->
+            <div class="flex justify-center">
+              <div class="bg-orange-100 text-orange-600 px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2">
+                <span>⏱️</span>
+                <span>7 Days</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Bar -->
+<section class="bg-[#050338] py-12 border-y border-[#050338]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <div class="text-white">
+        <h3 class="text-3xl sm:text-4xl font-bold mb-2">5k+</h3>
+        <p class="text-gray-400 text-sm sm:text-base">Practice Questions</p>
+      </div>
+      <!-- <div class="text-white">
+        <h3 class="text-3xl sm:text-4xl font-bold mb-2">10k+</h3>
+        <p class="text-gray-400 text-sm sm:text-base">Active Students</p>
+      </div> -->
+      <div class="text-white">
+        <h3 class="text-3xl sm:text-4xl font-bold mb-2">30+</h3>
+        <p class="text-gray-400 text-sm sm:text-base">Subjects Covered</p>
+      </div>
+      <div class="text-secondary col-span-2 lg:col-span-1">
+        <h3 class="text-3xl sm:text-4xl font-bold mb-2">100%</h3>
+        <p class="text-secondary text-sm sm:text-base font-semibold">Free Forever</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 bg-white" id="features">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Everything You Need to Excel</h2>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+        We've built the perfect environment for Nigerian students to master their exams with confidence.
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Feature Card 1 -->
+      <div class="bg-white border-2 border-gray-100 rounded-2xl p-8 hover:border-secondary hover:shadow-xl transition-all duration-300 group">
+        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">🎯</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">Choose Your Test Mode</h3>
+        <p class="text-gray-600 leading-relaxed">
+          Switch between Practice Mode for learning, Timed Mock for exam simulation, or Subject Drills for focused study.
+        </p>
+      </div>
+      
+      <!-- Feature Card 2 -->
+      <div class="bg-white border-2 border-gray-100 rounded-2xl p-8 hover:border-secondary hover:shadow-xl transition-all duration-300 group">
+        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">📚</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">Select Your Subjects</h3>
+        <p class="text-gray-600 leading-relaxed">
+          Access comprehensive question banks for Mathematics, English, Physics, Chemistry, Biology, Government, and more.
+        </p>
+      </div>
+      
+      <!-- Feature Card 3 -->
+      <div class="bg-white border-2 border-gray-100 rounded-2xl p-8 hover:border-secondary hover:shadow-xl transition-all duration-300 group">
+        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">⏱️</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">Set Your Duration</h3>
+        <p class="text-gray-600 leading-relaxed">
+          Customize your test length to fit your schedule. Take a quick 10-minute quiz or a full 3-hour mock exam.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-20 bg-gray-50" id="how-it-works">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <p class="text-secondary font-semibold text-sm uppercase tracking-wide mb-2">SIMPLE PROCESS</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">How It Works</h2>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Step 1 -->
+      <div class="text-center">
+        <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg">1</div>
+        <div class="text-4xl mb-4">🎯</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">Pick Mode</h3>
+        <p class="text-gray-600">
+          Select practice, mock, or marathon test mode.
+        </p>
+      </div>
+      
+      <!-- Step 2 -->
+      <div class="text-center">
+        <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg">2</div>
+        <div class="text-4xl mb-4">📝</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">Choose Subjects</h3>
+        <p class="text-gray-600">
+          Select up to 4 subjects for test examination.
+        </p>
+      </div>
+      
+      <!-- Step 3 -->
+      <div class="text-center">
+        <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg">3</div>
+        <div class="text-4xl mb-4">⏱️</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">Adjust the timer</h3>
+        <p class="text-gray-600">
+          Adjust the timer to match your available study time.
+        </p>
+      </div>
+      
+      <!-- Step 4 -->
+      <div class="text-center">
+        <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg">4</div>
+        <div class="text-4xl mb-4">🎯</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">Start Test</h3>
+        <p class="text-gray-600">
+          Begin your exam and get instant results.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-20 bg-white" id="testimonials">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Trusted by Nigerian Students</h2>
+      <p class="text-lg text-gray-600">
+        Join thousands of students who improved their JAMB scores.
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Testimonial 1 -->
+      <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition-shadow duration-300">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-lg">C</div>
+          <div>
+            <h4 class="font-bold text-gray-900">Chidinma</h4>
+            <p class="text-sm text-gray-600">📍 Lagos</p>
+          </div>
+        </div>
+        <p class="text-gray-700 mb-4 leading-relaxed">
+          "I used this platform for 2 months before my JAMB. The mock exams are exactly like the real thing. I scored 285!"
+        </p>
+        <div class="flex gap-1 text-secondary text-lg">
+          ⭐⭐⭐⭐⭐
+        </div>
+      </div>
+      
+      <!-- Testimonial 2 -->
+      <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition-shadow duration-300">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-lg">E</div>
+          <div>
+            <h4 class="font-bold text-gray-900">Emmanuel</h4>
+            <p class="text-sm text-gray-600">📍 Imo</p>
+          </div>
+        </div>
+        <p class="text-gray-700 mb-4 leading-relaxed">
+          "Best explanations for the answers helped me understand Physics better. It's like having a personal tutor for free."
+        </p>
+        <div class="flex gap-1 text-secondary text-lg">
+          ⭐⭐⭐⭐⭐
+        </div>
+      </div>
+      
+      <!-- Testimonial 3 -->
+      <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition-shadow duration-300">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-lg">A</div>
+          <div>
+            <h4 class="font-bold text-gray-900">Aisha</h4>
+            <p class="text-sm text-gray-600">📍 FCT</p>
+          </div>
+        </div>
+        <p class="text-gray-700 mb-4 leading-relaxed">
+          "Started CBT app first year. I tried this. IT WAS BETTER. No wasted data, and the questions are very accurate to WAEC standards."
+        </p>
+        <div class="flex gap-1 text-secondary text-lg">
+          ⭐⭐⭐⭐⭐
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA Section -->
+<section class="py-20 bg-gradient-to-br from-primary via-[#1a0b5e] to-[#0a0350] text-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl sm:text-5xl font-bold mb-6 leading-tight">Ready to Smash Your Exams?</h2>
+    <p class="text-lg sm:text-xl text-gray-300 mb-8 leading-relaxed">
+      Join thousands of Nigerian students preparing for success. No credit card required. 100% Free.
+    </p>
+    <a routerLink="/register" class="btn-primary text-lg shadow-lg hover:shadow-xl">
+      Start Practicing Now
+      <span class="text-xl">→</span>
+    </a>
+    <p class="text-sm text-gray-400 mt-6">
+      ⚡ Simple & Private. No hidden fees.
+    </p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-[#050338] text-white py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center space-x-2 mb-4">
+          <span class="text-2xl">📚</span>
+          <span class="text-xl font-bold">
+            Edozzier
+          </span>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Empowering Nigerian students with free, high-quality exam preparation tools.
+        </p>
+      </div>
+      
+      <!-- Platform Links -->
+      <div>
+        <h3 class="font-bold mb-4">Platform</h3>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li><a href="#" class="hover:text-secondary transition-colors">WAEC Practice</a></li>
+          <li><a href="#" class="hover:text-secondary transition-colors">JAMB Practice</a></li>
+          <li><a href="#" class="hover:text-secondary transition-colors">NECO Prep</a></li>
+          <li><a href="#" class="hover:text-secondary transition-colors">Post-UTME</a></li>
+        </ul>
+      </div>
+      
+      <!-- Resources Links -->
+      <div>
+        <h3 class="font-bold mb-4">Resources</h3>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li><a href="#" class="hover:text-secondary transition-colors">Study Tips</a></li>
+          <li><a href="#" class="hover:text-secondary transition-colors">Exam Timetable</a></li>
+          <li><a href="#" class="hover:text-secondary transition-colors">Syllabus</a></li>
+          <li><a href="#" class="hover:text-secondary transition-colors">Blog</a></li>
+        </ul>
+      </div>
+      
+      <!-- Contact Info -->
+      <!-- <div>
+        <h3 class="font-bold mb-4">Contact</h3>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li class="flex items-center gap-2">
+            <span>📧</span>
+            <span>hello@edozzier.com</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span>📱</span>
+            <span>+234 801 123 4567</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span>📍</span>
+            <span> Nigeria</span>
+          </li>
+        </ul>
+      </div> -->
+    </div>
+    
+    <!-- Footer Bottom -->
+    <div class="border- border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-gray-400 text-sm">
+        © Powered by SQI College of ICT. All rights reserved.
+      </p>
+      <div class="flex gap-6 text-sm text-gray-400">
+        <a href="#" class="hover:text-secondary transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-secondary transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,91 @@
+/* Leaderboard specific styles */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+/* Podium animation */
+@keyframes riseUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flex.items-end > div {
+  animation: riseUp 0.8s ease-out backwards;
+}
+
+.flex.items-end > div:nth-child(1) { animation-delay: 0.2s; }
+.flex.items-end > div:nth-child(2) { animation-delay: 0s; }
+.flex.items-end > div:nth-child(3) { animation-delay: 0.4s; }
+
+/* Trophy bounce */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-bounce {
+  animation: bounce 2s infinite;
+}
+
+/* List item animation */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.divide-y > div {
+  animation: slideInRight 0.4s ease-out backwards;
+}
+
+.divide-y > div:nth-child(n) {
+  animation-delay: calc(0.05s * var(--i, 0));
+}
+
+/* Shine effect for top 3 */
+@keyframes shine {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.bg-gradient-to-br {
+  background-size: 200% auto;
+}
+
+/* Focus styles */
+select:focus {
+  outline: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .flex.items-end {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .flex.items-end > div {
+    max-width: 100%;
+    width: 100%;
+  }
+}

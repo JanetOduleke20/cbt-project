@@ -1,0 +1,30 @@
+<div class="notification-container">
+  @for (notification of notifications(); track notification.id) {
+    <div 
+      class="notification notification-{{ notification.type }}"
+      role="alert"
+      [attr.aria-live]="notification.type === 'error' ? 'assertive' : 'polite'"
+    >
+      <div class="notification-content">
+        <div class="notification-icon">
+          {{ getIcon(notification.type) }}
+        </div>
+        <div class="notification-message">
+          @if (notification.title) {
+            <div class="notification-title">{{ notification.title }}</div>
+          }
+          <div class="notification-text">{{ notification.message }}</div>
+        </div>
+        @if (notification.dismissible) {
+          <button 
+            class="notification-close"
+            (click)="dismiss(notification)"
+            aria-label="Close notification"r
+          >
+            ✕
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>

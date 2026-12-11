@@ -1,0 +1,243 @@
+<app-dashboard-navbar></app-dashboard-navbar>
+
+<div class="min-h-screen bg-gray-50 pt-20 pb-6">
+  <div class="container mx-auto px-4 max-w-6xl">
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading()" class="flex items-center justify-center min-h-screen">
+      <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !isLoading()" class="max-w-md mx-auto mt-8">
+      <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-lg">
+        <div class="flex">
+          <svg class="h-5 w-5 text-red-400 mr-3" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+              clip-rule="evenodd" />
+          </svg>
+          <p class="text-sm text-red-700">{{ error }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div *ngIf="!isLoading() && !error">
+
+      <!-- Header -->
+      <div class="mb-6">
+        <div class="flex items-center gap-3 mb-3">
+          <a routerLink="/dashboard" class="text-primary hover:text-primary/80 flex items-center text-sm font-semibold">
+            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Dashboard
+          </a>
+        </div>
+        <h1 class="text-2xl font-bold text-gray-900 flex items-center">
+          <svg class="w-6 h-6 mr-3 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          Test History
+        </h1>
+        <p class="text-sm text-gray-600 mt-1">Track your progress and review past performance</p>
+      </div>
+
+      <!-- Statistics Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white rounded-xl shadow border border-gray-200 p-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs text-gray-500 mb-1">Total Tests</p>
+              <p class="text-2xl font-bold text-gray-900">{{ getTotalTests() }}</p>
+            </div>
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow border border-gray-200 p-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs text-gray-500 mb-1">Average Score</p>
+              <p class="text-2xl font-bold text-gray-900">{{ getAverageScore() }}%</p>
+            </div>
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow border border-gray-200 p-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs text-gray-500 mb-1">Highest Score</p>
+              <p class="text-2xl font-bold text-gray-900">{{ getHighestScore() }}%</p>
+            </div>
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow border border-gray-200 p-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs text-gray-500 mb-1">Trend</p>
+              <p class="text-lg font-bold text-gray-900 capitalize">{{ getPerformanceTrend() }}</p>
+            </div>
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center" [ngClass]="{
+                   'bg-green-100': getPerformanceTrend() === 'improving',
+                   'bg-blue-100': getPerformanceTrend() === 'stable',
+                   'bg-red-100': getPerformanceTrend() === 'declining'
+                 }">
+              <svg class="w-5 h-5" [ngClass]="{
+                     'text-green-600': getPerformanceTrend() === 'improving',
+                     'text-blue-600': getPerformanceTrend() === 'stable',
+                     'text-red-600': getPerformanceTrend() === 'declining'
+                   }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path *ngIf="getPerformanceTrend() === 'improving'" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                <path *ngIf="getPerformanceTrend() === 'stable'" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2" d="M5 12h14" />
+                <path *ngIf="getPerformanceTrend() === 'declining'" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="bg-white rounded-xl shadow border border-gray-200 p-5 mb-6">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="flex-1">
+            <label class="block text-xs font-semibold text-gray-700 mb-2">Filter by Exam Type</label>
+            <select [(ngModel)]="filterMode" (change)="applyFilters()"
+              class="w-full px-3 py-2 text-sm border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-1 focus:ring-primary/20 transition-colors">
+              <option value="ALL">All Tests</option>
+              <option value="JAMB">JAMB</option>
+              <option value="WAEC">WAEC</option>
+              <option value="NECO">NECO</option>
+            </select>
+          </div>
+          <div class="flex-1">
+            <label class="block text-xs font-semibold text-gray-700 mb-2">Sort by</label>
+            <select [(ngModel)]="sortBy" (change)="applyFilters()"
+              class="w-full px-3 py-2 text-sm border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-1 focus:ring-primary/20 transition-colors">
+              <option value="date">Date (Newest First)</option>
+              <option value="score">Score (Highest First)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="testHistory.length === 0" class="bg-white rounded-xl shadow border border-gray-200 p-10 text-center">
+        <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <h3 class="text-lg font-bold text-gray-700 mb-1">No Tests Found</h3>
+        <p class="text-sm text-gray-500 mb-4">You haven't taken any tests yet. Start your first test to see your history
+          here.</p>
+        <a routerLink="/test-selection"
+          class="inline-block bg-primary hover:bg-primary/90 text-white font-semibold py-2.5 px-6 rounded-lg text-sm transition-colors">
+          Take Your First Test
+        </a>
+      </div>
+
+      <!-- Test History List -->
+      <div *ngIf="testHistory.length > 0" class="space-y-3">
+        <div *ngFor="let test of testHistory; let i = index"
+          class="bg-white rounded-xl shadow border border-gray-200 overflow-hidden hover:border-primary/50 transition-colors">
+          <div class="p-5">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+
+              <!-- Test Info -->
+              <div class="flex items-start gap-3 flex-1">
+                <div
+                  class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold text-sm flex-shrink-0">
+                  {{ i + 1 }}
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <h3 class="text-base font-bold text-gray-900">{{ test.exam_type }} Test</h3>
+                    <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
+                      @for(subject of test.subjects; track $index) {
+                      {{ subject }}
+                      }
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-3 text-xs text-gray-600">
+                    <span class="flex items-center">
+                      <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                      {{ formatDate(test.completed_at) }}
+                    </span>
+                    <span class="flex items-center">
+                      <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                      {{ test.total_questions }} questions
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Score Display -->
+              <div class="flex items-center gap-4">
+                <div class="text-center">
+                  <p class="text-xs text-gray-500 mb-0.5">Score</p>
+                  <p class="text-lg font-bold text-gray-900">{{ test.correct_answers }}/{{ test.total_questions }}</p>
+                </div>
+
+                <div class="relative">
+                  <svg class="w-16 h-16 transform -rotate-90">
+                    <circle cx="32" cy="32" r="28" class="text-gray-200" stroke="currentColor" stroke-width="6"
+                      fill="none" />
+                    <circle cx="32" cy="32" r="28"
+                      [attr.class]="'transition-all duration-1000 ' + (test.percentage! >= 80 ? 'text-green-500' : test.percentage! >= 60 ? 'text-blue-500' : test.percentage! >= 40 ? 'text-yellow-500' : 'text-red-500')"
+                      stroke="currentColor" stroke-width="6" fill="none" [attr.stroke-dasharray]="175.8"
+                      [attr.stroke-dashoffset]="175.8 - (175.8 * (test.percentage || 0) / 100)"
+                      stroke-linecap="round" />
+                  </svg>
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="text-base font-bold" [ngClass]="getScoreColor(test.percentage || 0)">
+                      {{ test.percentage || 0 }}%
+                    </span>
+                  </div>
+                </div>
+
+                <div class="px-4 py-2.5 rounded-lg border" [ngClass]="getScoreBgColor(test.percentage || 0)">
+                  <p class="text-xs font-semibold mb-0.5" [ngClass]="getScoreColor(test.percentage || 0)">Performance
+                  </p>
+                  <p class="text-sm font-bold" [ngClass]="getScoreColor(test.percentage || 0)">
+                    {{ test.percentage! >= 80 ? 'Excellent' : test.percentage! >= 60 ? 'Good' : test.percentage! >= 40 ?
+                    'Fair' : 'Needs Work' }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,262 @@
+<!-- NECO Test Interface -->
+<div class="min-h-screen bg-gray-50">
+  
+  <!-- Logo Header -->
+  <div class="bg-primary border-b border-opacity-20 border-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center h-14">
+        <a href="/" class="text-2xl font-bold text-white">CBT<span class="text-secondary">Pro</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Test Info Bar -->
+  <div class="bg-white border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16 gap-2">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-gray-900 truncate">NECO Practice Test</h1>
+            <p class="text-xs text-gray-500 truncate">{{ getCurrentSubject() }} - Q{{ currentQuestionInSubject() + 1 }}/{{ getCurrentSubjectQuestions().length }}</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 bg-gray-100 px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span class="font-mono text-xs sm:text-sm font-semibold text-gray-700">{{ formatTime(timeRemaining()) }}</span>
+          </div>
+
+          <button
+            (click)="exitTest()"
+            class="px-2 sm:px-3 py-1.5 sm:py-2 text-red-600 hover:bg-red-50 rounded-lg text-xs sm:text-sm font-semibold transition-colors"
+          >
+            Exit
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    
+    <!-- Loading State -->
+    @if (isLoadingQuestions()) {
+      <div class="flex flex-col items-center justify-center py-20">
+        <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary mb-4"></div>
+        <p class="text-gray-600 font-semibold">Loading your questions...</p>
+        <p class="text-sm text-gray-500 mt-2">Please wait while we prepare your test</p>
+      </div>
+    } @else if (getTotalQuestions() === 0) {
+      <div class="flex flex-col items-center justify-center py-20">
+        <svg class="w-16 h-16 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <p class="text-gray-600 font-semibold">No questions available</p>
+        <p class="text-sm text-gray-500 mt-2">Please contact support or try selecting different subjects</p>
+        <button (click)="goBackToSelection()" class="mt-4 px-4 py-2 bg-primary text-white rounded-lg hover:bg-opacity-90">
+          Back to Test Selection
+        </button>
+      </div>
+    } @else {
+    
+    <div class="grid lg:grid-cols-4 gap-4 lg:gap-6">
+      
+      <div class="lg:col-span-3">
+        <div class="bg-white rounded-xl lg:rounded-2xl shadow-lg p-4 sm:p-6 lg:p-8">
+          
+          <!-- Subject Tabs -->
+          <div class="mb-4 sm:mb-6 border-b border-gray-200">
+            <div class="flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 -mx-2 px-2 scrollbar-hide">
+              @for (subject of selectedSubjects; track subject; let i = $index) {
+                <button
+                  (click)="switchToSubject(i)"
+                  class="flex-shrink-0 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold rounded-t-lg transition-all whitespace-nowrap"
+                  [class]="currentSubjectIndex() === i 
+                    ? 'bg-primary text-white' 
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
+                >
+                  {{ subject }}
+                  <!-- <span class="text-xs opacity-80 ml-1">({{ getSubjectQuestionCount(subject) }})</span> -->
+                </button>
+              }
+            </div>
+          </div>
+          
+          <div class="mb-4 sm:mb-6">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs sm:text-sm font-semibold text-gray-700">
+                Overall Progress
+              </span>
+              <span class="text-xs text-gray-600">
+                {{ getAnsweredCount() }} answered
+              </span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+              <div 
+                class="bg-primary h-2 rounded-full transition-all duration-300"
+                [style.width.%]="getOverallProgress()"
+              ></div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <span class="inline-flex items-center px-3 py-1 bg-primary/10 text-primary rounded-md text-xs font-semibold">
+              {{ getCurrentSubject() }}
+            </span>
+          </div>
+
+          <div class="mb-6 sm:mb-8">
+            <h2 class="text-base sm:text-lg font-semibold text-gray-900 leading-relaxed mb-4 sm:mb-6" [innerHTML]="getCurrentQuestion().question"></h2>
+
+            <div class="space-y-2 sm:space-y-3">
+              @for (option of getOptions(getCurrentQuestion()); track option.id) {
+                <button
+                  (click)="selectAnswer(option.id)"
+                  class="w-full text-left p-2.5 sm:p-3 rounded-lg border-2 transition-all duration-200"
+                  [class]="getCurrentAnswer() === option.id 
+                    ? 'border-primary bg-blue-50' 
+                    : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'"
+                >
+                  <div class="flex items-center gap-2 sm:gap-3">
+                    <span class="flex-shrink-0 w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold"
+                          [class]="getCurrentAnswer() === option.id 
+                            ? 'bg-primary text-white' 
+                            : 'bg-gray-200 text-gray-700'">
+                      {{ option.id.toUpperCase() }}
+                    </span>
+                    <span class="flex-1 text-sm sm:text-base text-gray-800" [innerHTML]="option.text"></span>
+                    @if (getCurrentAnswer() === option.id) {
+                      <svg class="w-4 h-4 sm:w-5 sm:h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                      </svg>
+                    }
+                  </div>
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center pt-4 sm:pt-6 border-t border-gray-200">
+            <button
+              (click)="previousQuestion()"
+              [disabled]="isFirstQuestion()"
+              class="px-3 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-gray-100 hover:bg-gray-200 text-gray-700"
+            >
+              <span class="sm:hidden">←</span>
+              <span class="hidden sm:inline">← Previous</span>
+            </button>
+
+            @if (!isLastQuestion()) {
+              <button
+                (click)="nextQuestion()"
+                class="px-3 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-primary hover:bg-opacity-90 text-white"
+              >
+                <span class="sm:hidden">→</span>
+                <span class="hidden sm:inline">Next →</span>
+              </button>
+            } @else {
+              <button
+                (click)="submitTest()"
+                class="px-3 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-green-600 hover:bg-green-700 text-white"
+              >
+                <span class="sm:hidden">✓</span>
+                <span class="hidden sm:inline">Submit Test</span>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden lg:block lg:col-span-1">
+        <div class="bg-white rounded-2xl shadow-lg p-4 sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
+          <h3 class="text-sm font-bold text-gray-900 mb-3">Questions</h3>
+          
+          <div class="space-y-4 mb-4">
+            @for (subject of selectedSubjects; track subject; let subjectIdx = $index) {
+              <div>
+                <h4 class="text-xs font-semibold text-gray-700 mb-2">{{ subject }}</h4>
+                <div class="grid grid-cols-5 gap-2">
+                  @for (question of questionsBySubject[subject]; track question.id; let qIdx = $index) {
+                    <button
+                      (click)="goToQuestionInSubject(subjectIdx, qIdx)"
+                      class="aspect-square rounded-lg text-xs font-semibold transition-all"
+                      [class]="currentSubjectIndex() === subjectIdx && currentQuestionInSubject() === qIdx
+                        ? 'bg-primary text-white' 
+                        : isQuestionAnswered(subject, qIdx) 
+                          ? 'bg-green-100 text-green-700 hover:bg-green-200' 
+                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'"
+                    >
+                      {{ qIdx + 1 }}
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center gap-2">
+              <div class="w-5 h-5 rounded bg-primary"></div>
+              <span class="text-gray-600">Current</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-5 h-5 rounded bg-green-100 border border-green-200"></div>
+              <span class="text-gray-600">Answered</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-5 h-5 rounded bg-gray-100 border border-gray-200"></div>
+              <span class="text-gray-600">Not Answered</span>
+            </div>
+          </div>
+
+          <button
+            (click)="submitTest()"
+            class="w-full mt-4 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm font-semibold transition-colors"
+          >
+            Submit Test
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    }
+  </div>
+</div>
+
+<!-- Exit Modal -->
+@if (showExitModal()) {
+  <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 animate-scale-in">
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-2">Exit Test?</h3>
+        <p class="text-gray-600">
+          Are you sure you want to exit? Your progress will be lost.
+        </p>
+      </div>
+
+      <div class="flex gap-3">
+        <button
+          (click)="cancelExit()"
+          class="flex-1 px-4 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-semibold transition-colors"
+        >
+          Cancel
+        </button>
+        <button
+          (click)="confirmExit()"
+          class="flex-1 px-4 py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold transition-colors"
+        >
+          Exit Test
+        </button>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,376 @@
+<app-dashboard-navbar></app-dashboard-navbar>
+
+<div class="min-h-screen bg-primary pt-20 py-8 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+  <!-- Decorative Background Elements -->
+  <div class="background-decoration">
+    @for (item of floatingItems; track $index) {
+      <div 
+        class="floating-item grey-emoji"
+        [style.top.%]="item.top"
+        [style.left.%]="item.left"
+        [style.font-size.rem]="item.size"
+        [style.animation-delay.s]="item.delay"
+      >
+        {{ item.emoji }}
+      </div>
+    }
+  </div>
+
+  <div class="max-w-3xl mx-auto relative z-10">
+    
+    <!-- Progress Indicator -->
+    <div class="mb-8">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm font-semibold" [class.text-white]="currentStep() >= 1" [class.text-white]="currentStep() >= 1" [class.opacity-40]="currentStep() < 1" [class.opacity-100]="currentStep() >= 1">
+          Step 1: Choose Exam
+        </span>
+        <span class="text-sm font-semibold" [class.text-white]="currentStep() >= 2" [class.text-white]="currentStep() >= 2" [class.opacity-40]="currentStep() < 2" [class.opacity-100]="currentStep() >= 2">
+          Step 2: Select Subjects
+        </span>
+        <span class="text-sm font-semibold" [class.text-white]="currentStep() >= 3" [class.text-white]="currentStep() >= 3" [class.opacity-40]="currentStep() < 3" [class.opacity-100]="currentStep() >= 3">
+          Step 3: Set Duration
+        </span>
+      </div>
+      <div class="flex gap-2">
+        <div class="flex-1 h-2 rounded-full" [class.bg-secondary]="currentStep() >= 1" [class.bg-white]="currentStep() < 1" [class.opacity-30]="currentStep() < 1" [class.opacity-100]="currentStep() >= 1"></div>
+        <div class="flex-1 h-2 rounded-full" [class.bg-secondary]="currentStep() >= 2" [class.bg-white]="currentStep() < 2" [class.opacity-30]="currentStep() < 2" [class.opacity-100]="currentStep() >= 2"></div>
+        <div class="flex-1 h-2 rounded-full" [class.bg-secondary]="currentStep() >= 3" [class.bg-white]="currentStep() < 3" [class.opacity-30]="currentStep() < 3" [class.opacity-100]="currentStep() >= 3"></div>
+      </div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8">
+      
+      <!-- Step 1: Choose Exam Type -->
+      @if (currentStep() === 1) {
+        <div class="space-y-6">
+          <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Choose Your Exam Type</h2>
+            <p class="text-sm text-gray-600">Select the examination you want to practice for</p>
+          </div>
+
+          <div class="space-y-3">
+            @for (test of testTypes(); track test.id) {
+              <button
+                type="button"
+                (click)="selectTestType(test.id)"
+                class="w-full text-left p-4 sm:p-5 rounded-xl border-2 transition-all duration-200"
+                [class.border-primary]="selectedTestType() === test.id"
+                [class.bg-blue-50]="selectedTestType() === test.id"
+                [class.border-gray-200]="selectedTestType() !== test.id"
+                [class.hover:border-gray-300]="selectedTestType() !== test.id"
+              >
+                <div class="flex items-center justify-between">
+                  <div class="flex-1">
+                    <h3 class="font-bold text-gray-900 mb-1">{{ test.name }}</h3>
+                    <p class="text-xs text-gray-600">{{ test.description }}</p>
+                  </div>
+                  @if (selectedTestType() === test.id) {
+                    <div class="ml-4">
+                      <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </button>
+            }
+          </div>
+
+          <button
+            type="button"
+            (click)="nextStep()"
+            [disabled]="!selectedTestType()"
+            class="w-full mt-6 py-3 px-6 bg-primary hover:bg-opacity-90 text-white font-semibold rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Continue to Subject Selection
+          </button>
+        </div>
+      }
+
+      <!-- Step 2: Select Subjects -->
+      @if (currentStep() === 2) {
+        <div class="space-y-6">
+          <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Select Your Subjects</h2>
+            @if (getSelectedTestType()?.maxSubjects) {
+              <p class="text-sm text-gray-600">Select up to {{ getSelectedTestType()?.maxSubjects }} subjects you want to practice</p>
+            } @else {
+              <p class="text-sm text-gray-600">Select one or more subjects you want to practice</p>
+            }
+          </div>
+
+          <!-- Selected count -->
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 text-center">
+            <p class="text-sm font-semibold text-gray-700">
+              {{ selectedSubjects().length }} subject{{ selectedSubjects().length !== 1 ? 's' : '' }} selected
+              @if (getSelectedTestType()?.maxSubjects) {
+                <span class="text-gray-500">/ {{ getSelectedTestType()?.maxSubjects }} max</span>
+              }
+            </p>
+          </div>
+
+          <!-- Search Box -->
+          @if (!isLoadingSubjects() && getTotalSubjectsCount() > 0) {
+            <div class="space-y-2">
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                  </svg>
+                </div>
+                <input
+                  type="text"
+                  [ngModel]="subjectSearchQuery()"
+                  (ngModelChange)="subjectSearchQuery.set($event)"
+                  placeholder="Search subjects... ({{ getTotalSubjectsCount() }} available)"
+                  class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-2 focus:ring-primary focus:border-primary text-sm"
+                />
+              </div>
+              @if (!subjectSearchQuery() && hasMoreSubjects()) {
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+                  <p class="text-xs text-yellow-800 text-center">
+                    <span class="font-semibold">Showing {{ initialDisplayLimit }} of {{ getTotalSubjectsCount() }} subjects.</span>
+                    Use the search box above to find more subjects.
+                  </p>
+                </div>
+              }
+            </div>
+          }
+
+          <!-- Subjects Grid -->
+          @if (isLoadingSubjects()) {
+            <div class="text-center py-8">
+              <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+              <p class="mt-2 text-sm text-gray-600">Loading subjects...</p>
+            </div>
+          } @else if (!getSelectedTestType() || getSelectedTestType()!.availableSubjects.length === 0) {
+            <div class="text-center py-8 bg-gray-50 rounded-lg">
+              <p class="text-sm text-gray-600">No subjects available. Please contact administrator.</p>
+            </div>
+          } @else if (getFilteredSubjects().length === 0) {
+            <div class="text-center py-8 bg-gray-50 rounded-lg">
+              <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <p class="mt-2 text-sm text-gray-600">No subjects found matching "{{ subjectSearchQuery() }}"</p>
+              <p class="text-xs text-gray-500">Try a different search term</p>
+            </div>
+          } @else {
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              @for (subject of getFilteredSubjects(); track subject.id) {
+                <button
+                  type="button"
+                  (click)="toggleSubject(subject.id)"
+                  [disabled]="!subject.hasQuestions || (!canSelectMoreSubjects() && !isSubjectSelected(subject.id))"
+                  class="text-black p-4 rounded-lg border-2 transition-all text-left relative"
+                  [class.border-primary]="isSubjectSelected(subject.id) && subject.hasQuestions"
+                  [class.bg-blue-50]="isSubjectSelected(subject.id) && subject.hasQuestions"
+                  [class.border-gray-200]="!isSubjectSelected(subject.id) && subject.hasQuestions"
+                  [class.hover:border-gray-300]="subject.hasQuestions && !isSubjectSelected(subject.id) && canSelectMoreSubjects()"
+                  [class.opacity-40]="!subject.hasQuestions"
+                  [class.cursor-not-allowed]="!subject.hasQuestions || (!canSelectMoreSubjects() && !isSubjectSelected(subject.id))"
+                  [class.bg-gray-100]="!subject.hasQuestions"
+                  [class.border-gray-300]="!subject.hasQuestions"
+                  [title]="!subject.hasQuestions ? 'No questions available for this subject yet' : ''"
+                >
+                  <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                      <span class="font-medium text-sm" [class.text-gray-900]="subject.hasQuestions" [class.text-gray-500]="!subject.hasQuestions">
+                        {{ subject.subject }}
+                      </span>
+                      @if (!subject.hasQuestions) {
+                        <span class="block text-xs text-gray-400 mt-0.5">No questions available</span>
+                      }
+                    </div>
+                    @if (isSubjectSelected(subject.id) && subject.hasQuestions) {
+                      <svg class="w-5 h-5 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                      </svg>
+                    } @else if (!subject.hasQuestions) {
+                      <svg class="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
+                      </svg>
+                    }
+                  </div>
+                </button>
+              }
+            </div>
+            
+            <!-- Info message about available subjects -->
+            @if (getAvailableSubjectsCount() < getTotalSubjectsCount()) {
+              <div class="mt-3 bg-blue-50 border border-blue-200 rounded-lg p-3">
+                <div class="flex items-start">
+                  <svg class="w-5 h-5 text-blue-600 mr-2 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                  </svg>
+                  <p class="text-xs text-blue-800">
+                    <!-- <span class="font-semibold">{{ getAvailableSubjectsCount() }} of {{ getTotalSubjectsCount() }} subjects have questions available.</span> -->
+                    Disabled subjects will soon be available. Kindly check back soon.
+                  </p>
+                </div>
+              </div>
+            }
+          }
+
+          <div class="flex gap-3 mt-6">
+            <button
+              type="button"
+              (click)="previousStep()"
+              class="flex-1 py-3 px-6 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-lg transition-all"
+            >
+              Back
+            </button>
+            <button
+              type="button"
+              (click)="nextStep()"
+              [disabled]="selectedSubjects().length === 0"
+              class="flex-1 py-3 px-6 bg-primary hover:bg-opacity-90 text-white font-semibold rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Continue to Duration
+            </button>
+          </div>
+        </div>
+      }
+
+      <!-- Step 3: Set Duration -->
+      @if (currentStep() === 3) {
+        <div class="space-y-6">
+          <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Set Test Duration</h2>
+            <p class="text-sm text-gray-600">How long would you like to practice?</p>
+          </div>
+
+          <!-- Review Selection -->
+          <div class="bg-gray-50 rounded-lg p-4 mb-6">
+            <h3 class="text-sm font-semibold text-gray-700 mb-2">Your Selection:</h3>
+            <div class="space-y-1 text-sm text-gray-600">
+              <p><strong>Exam:</strong> {{ getSelectedTestType()?.name }}</p>
+              <p><strong>Subjects:</strong> {{ getSelectedSubjectNames().join(', ') }}</p>
+            </div>
+          </div>
+
+          <!-- Duration Options -->
+          <div class="space-y-4">
+            <!-- Standard Duration Option -->
+            <button
+              type="button"
+              (click)="selectDurationType('standard')"
+              class="w-full text-left p-4 rounded-xl border-2 transition-all duration-200"
+              [class.border-primary]="durationType() === 'standard'"
+              [class.bg-blue-50]="durationType() === 'standard'"
+              [class.border-gray-200]="durationType() !== 'standard'"
+              [class.hover:border-gray-300]="durationType() !== 'standard'"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-bold text-gray-900">Standard Exam Duration</h4>
+                  <p class="text-xs text-gray-600">{{ getStandardDurationLabel() }} - Official exam time</p>
+                </div>
+                @if (durationType() === 'standard') {
+                  <div class="ml-4">
+                    <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                      <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                      </svg>
+                    </div>
+                  </div>
+                }
+              </div>
+            </button>
+
+            <!-- Custom Duration Option -->
+            <button
+              type="button"
+              (click)="selectDurationType('custom')"
+              class="w-full text-left p-4 rounded-xl border-2 transition-all duration-200"
+              [class.border-primary]="durationType() === 'custom'"
+              [class.bg-blue-50]="durationType() === 'custom'"
+              [class.border-gray-200]="durationType() !== 'custom'"
+              [class.hover:border-gray-300]="durationType() !== 'custom'"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-bold text-gray-900">Custom Duration</h4>
+                  <p class="text-xs text-gray-600">Set your own practice time</p>
+                </div>
+                @if (durationType() === 'custom') {
+                  <div class="ml-4">
+                    <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                      <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                      </svg>
+                    </div>
+                  </div>
+                }
+              </div>
+            </button>
+
+            <!-- Custom Duration Input Fields -->
+            @if (durationType() === 'custom') {
+              <div class="bg-gray-50 rounded-lg p-4 space-y-3">
+                <h4 class="text-sm font-semibold text-gray-700">Enter Custom Duration:</h4>
+                <div class="flex gap-4">
+                  <div class="flex-1">
+                    <label class="block text-xs font-medium text-gray-600 mb-1">Hours</label>
+                    <input
+                      type="number"
+                      min="0"
+                      max="5"
+                      [(ngModel)]="customHours"
+                      (ngModelChange)="updateCustomDuration()"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      placeholder="0"
+                    />
+                  </div>
+                  <div class="flex-1">
+                    <label class="block text-xs font-medium text-gray-600 mb-1">Minutes</label>
+                    <input
+                      type="number"
+                      min="0"
+                      max="59"
+                      [(ngModel)]="customMinutes"
+                      (ngModelChange)="updateCustomDuration()"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      placeholder="0"
+                    />
+                  </div>
+                </div>
+                @if (selectedDuration() && selectedDuration()! > 0) {
+                  <p class="text-xs text-gray-600">
+                    Total: <strong class="text-primary">{{ selectedDuration() }} minutes</strong>
+                  </p>
+                }
+                @if (selectedDuration() && selectedDuration()! > 360) {
+                  <p class="text-xs text-red-600">
+                    ⚠️ Maximum duration is 6 hours (360 minutes)
+                  </p>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="flex gap-3 mt-6">
+            <button
+              type="button"
+              (click)="previousStep()"
+              class="flex-1 py-3 px-6 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-lg transition-all"
+            >
+              Back
+            </button>
+            <button
+              type="button"
+              (click)="startTest()"
+              [disabled]="!selectedDuration() || (durationType() === 'custom' && !isCustomDurationValid())"
+              class="flex-1 py-3 px-6 bg-primary hover:bg-opacity-90 text-white font-semibold rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Start Test
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

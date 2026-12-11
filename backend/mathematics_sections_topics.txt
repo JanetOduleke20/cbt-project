@@ -1,0 +1,121 @@
+Number bases::
+- operations in different number bases
+- conversion from one base to another
+
+Fractions, Decimals, Approximations:
+- fractions and decimals;
+- significant figures;
+- decimal places;
+- percentage errors;
+- simple interest;
+- profit and loss percent;
+- ratio, proportion and rate;
+- shares and valued added tax (VAT).
+
+Indices, Logarithms and Surds::
+- laws of indices;
+- equations involving indices;
+- standard form;
+- laws of logarithm;
+- logarithm of any positive number to a
+- change of bases in logarithm and
+- relationship between indices and
+- Surds.
+
+Sets::
+- types of sets
+- algebra of sets
+- Venn diagrams and their applications.
+
+Polynomials::
+- change of subject of formula ;
+- multiplication and division of polynomials ;
+- factorization of polyno mials of degree not
+- roots of polynomials not exceeding degree 3;
+- factor and remainder theorems;
+- simultaneous equations including one linear
+- graphs of polynomials of degree not greater
+
+Variation::
+- direct;
+- inverse ;
+- joint;
+- partial ;
+- percentage increase and decrease.
+
+Inequalities::
+- analytical and graphical solutions of linear
+- quadratic inequalities with integral roots
+
+Progression::
+- nth term of a progression
+- sum of A. P. and G. P.
+
+Binary Operations::
+- properties of closure, commutativity,
+- identity and inverse elements (simple
+
+Matrices and Determinants::
+- algebra of matrices not exceeding 3 x 3;
+- determinants of matrices not exceeding
+- inverses of 2 x  2 matrices ;
+
+Euclidean Geometry::
+- Properties of angles and lines
+- Polygons: triangles, quadrilaterals and
+- Circles: angle properties, cyclic
+- construction.
+
+Mensuration::
+- lengths and areas of plane geometrical
+- lengths of arcs and chords of a circle;
+- Perimeters and areas of sectors and
+- surface areas and volumes of simple
+- the earth as a sphere: longitudes and
+
+Loci::
+
+Coordinate Geometry::
+- midpoint and gradient of a line
+- distance between two points;
+- parallel and perpendicular lines;
+- equations of straight lines.
+
+Trigonometry::
+- trigonometrical ratios of angles;
+- angles of elevation and depression;
+- bearings;
+- areas and solutions of triangle;
+- graphs of sine and cosine;
+- sine and cosine formulae.
+
+Differentiation::
+- limit of a function
+- differentiation of explicit
+
+Application of  differentiation::
+- rate of change;
+- maxima and minima.
+
+Integration::
+- integration of explicit
+- area under the curve.
+
+Representation of data::
+- frequency distribution;
+- histogram, bar chart and pie chart.
+
+Measures of Location::
+- mean, mode and median of ungrouped
+- cumulative frequency.  iii. identify conditions for parallelism and
+
+Measures of Dispersion::
+
+Permutation and Combination::
+- Linear and circular arrangements;
+- Arrangements involving repeated objects.
+
+Probability::
+- experimental probability (tossing of coin,
+- Addition and multiplication of probabilities
+

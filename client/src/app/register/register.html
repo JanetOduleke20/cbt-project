@@ -1,0 +1,454 @@
+<!-- Sticky Header/Navbar -->
+<nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+    <div class="w-full px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <a href="/" class="flex items-center space-x-2">
+              
+                <span class="text-xl font-bold text-gray-900">
+                    EDOZZIER
+                </span>
+            </a>
+
+            <div class="flex items-center gap-2 text-sm">
+                <span class="text-gray-600 hidden sm:inline">Already have an account?</span>
+                <button (click)="goToLogin()" type="button"
+                    class="border-2 border-primary text-primary font-semibold px-5 py-2 rounded-lg hover:bg-primary hover:text-white transition-all duration-200">
+                    Login
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md mx-auto">
+        <!-- Progress Indicator -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-semibold" [class.text-primary]="currentStep >= 1"
+                    [class.text-gray-400]="currentStep < 1">
+                    Step 1: Personal Info
+                </span>
+                <span class="text-sm font-semibold" [class.text-primary]="currentStep >= 2"
+                    [class.text-gray-400]="currentStep < 2">
+                    Step 2: Exam Selection
+                </span>
+            </div>
+            <div class="flex gap-2">
+                <div class="flex-1 h-2 rounded-full" [class.bg-primary]="currentStep >= 1"
+                    [class.bg-gray-300]="currentStep < 1"></div>
+                <div class="flex-1 h-2 rounded-full" [class.bg-primary]="currentStep >= 2"
+                    [class.bg-gray-300]="currentStep < 2"></div>
+            </div>
+        </div>
+
+        <!-- Registration Card -->
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+            <form [formGroup]="currentStep === 1 ? step1Form : step2Form" (ngSubmit)="currentStep === 1 ? nextStep() : onSubmit()">
+
+                <!-- Step 1: Account Information -->
+                @if (currentStep === 1) {
+                    <div class="space-y-6">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900 mb-2">Create your account</h2>
+                            <p class="text-gray-600">Let's get started with your basic information</p>
+                        </div>
+
+                        <!-- Full Name -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-900 mb-2">Full Name</label>
+                            <div class="relative">
+                                <input type="text" formControlName="fullName"
+                                    placeholder="Enter your full name"
+                                    [class.border-red-500]="step1Controls['fullName'].invalid && step1Controls['fullName'].touched"
+                                    class="w-full pl-12 pr-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-primary focus:outline-none text-gray-900 placeholder-gray-400">
+                            </div>
+                            @if (step1Controls['fullName'].invalid && step1Controls['fullName'].touched) {
+                                <p class="text-xs text-red-600 mt-1">
+                                    @if (step1Controls['fullName'].errors?.['required']) {
+                                        Full name is required
+                                    }
+                                    @if (step1Controls['fullName'].errors?.['minlength']) {
+                                        Full name must be at least 2 characters
+                                    }
+                                </p>
+                            }
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-900 mb-2">Email Address</label>
+                            <div class="relative">
+                                <input type="email" formControlName="email"
+                                    placeholder="your@email.com"
+                                    [class.border-red-500]="step1Controls['email'].invalid && step1Controls['email'].touched"
+                                    class="w-full pl-12 pr-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-primary focus:outline-none text-gray-900 placeholder-gray-400">
+                            </div>
+                            @if (step1Controls['email'].invalid && step1Controls['email'].touched) {
+                                <p class="text-xs text-red-600 mt-1">
+                                    @if (step1Controls['email'].errors?.['required']) {
+                                        Email is required
+                                    }
+                                    @if (step1Controls['email'].errors?.['email']) {
+                                        Please enter a valid email address
+                                    }
+                                </p>
+                            }
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-900 mb-2">Phone Number</label>
+                            <div class="relative">
+                                <input type="tel" formControlName="phone_number"
+                                    placeholder="Enter your phone number"
+                                    [class.border-red-500]="step1Controls['phone_number'].invalid && step1Controls['phone_number'].touched"
+                                    class="w-full pl-12 pr-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-primary focus:outline-none text-gray-900 placeholder-gray-400">
+                            </div>
+                            @if (step1Controls['phone_number'].invalid && step1Controls['phone_number'].touched) {
+                                <p class="text-xs text-red-600 mt-1">
+                                    @if (step1Controls['phone_number'].errors?.['required']) {
+                                        Phone number is required
+                                    }
+                                    @if (step1Controls['phone_number'].errors?.['pattern']) {
+                                        Please enter a valid phone number (10-15 digits)
+                                    }
+                                </p>
+                            }
+                        </div>
+
+                        <!-- Password -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-900 mb-2">Password</label>
+                            <div class="relative">
+                                <input [type]="showPassword ? 'text' : 'password'" formControlName="password"
+                                    placeholder="Create a strong password"
+                                    [class.border-red-500]="step1Controls['password'].invalid && step1Controls['password'].touched"
+                                    class="w-full pl-12 pr-12 py-3.5 border-2 border-gray-200 rounded-xl focus:border-primary focus:outline-none text-gray-900 placeholder-gray-400">
+                                <button type="button" (click)="togglePasswordVisibility()"
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors">
+                                    @if (showPassword) {
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                        </svg>
+                                    } @else {
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                                        </svg>
+                                    }
+                                </button>
+                            </div>
+                            
+                            <!-- Password Requirements -->
+                            @if (step1Controls['password'].value?.length > 0) {
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <div class="flex items-center gap-2" [class.text-green-600]="hasMinLength()" [class.text-gray-500]="!hasMinLength()">
+                                        <span>{{ hasMinLength() ? '✓' : '○' }}</span>
+                                        <span>At least 8 characters</span>
+                                    </div>
+                                    <div class="flex items-center gap-2" [class.text-green-600]="hasUpperAndLowerCase()" [class.text-gray-500]="!hasUpperAndLowerCase()">
+                                        <span>{{ hasUpperAndLowerCase() ? '✓' : '○' }}</span>
+                                        <span>Contains uppercase and lowercase letters</span>
+                                    </div>
+                                    <div class="flex items-center gap-2" [class.text-green-600]="hasNumber()" [class.text-gray-500]="!hasNumber()">
+                                        <span>{{ hasNumber() ? '✓' : '○' }}</span>
+                                        <span>Contains at least one number</span>
+                                    </div>
+                                    <div class="flex items-center gap-2" [class.text-green-600]="hasSpecialChar()" [class.text-gray-500]="!hasSpecialChar()">
+                                        <span>{{ hasSpecialChar() ? '✓' : '○' }}</span>
+                                        <span>Contains special character (!@#$%^&*)</span>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-900 mb-2">Confirm Password</label>
+                            <div class="relative">
+                                <input [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword"
+                                    placeholder="Re-enter your password"
+                                    [class.border-red-500]="(step1Controls['confirmPassword'].invalid || step1Form.errors?.['passwordsNotMatch']) && step1Controls['confirmPassword'].touched"
+                                    class="w-full pl-12 pr-12 py-3.5 border-2 border-gray-200 rounded-xl focus:border-primary focus:outline-none text-gray-900 placeholder-gray-400">
+                                <button type="button" (click)="toggleConfirmPasswordVisibility()"
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors">
+                                    @if (showConfirmPassword) {
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                        </svg>
+                                    } @else {
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                                        </svg>
+                                    }
+                                </button>
+                            </div>
+                            @if (step1Controls['confirmPassword'].value?.length > 0) {
+                                <p class="text-xs mt-2" [class.text-green-600]="passwordsMatch()" [class.text-red-600]="!passwordsMatch()">
+                                    {{ passwordsMatch() ? '✓ Passwords match' : '✗ Passwords do not match' }}
+                                </p>
+                            }
+                            @if (step1Controls['confirmPassword'].invalid && step1Controls['confirmPassword'].touched) {
+                                <p class="text-xs text-red-600 mt-1">
+                                    @if (step1Controls['confirmPassword'].errors?.['required']) {
+                                        Please confirm your password
+                                    }
+                                </p>
+                            }
+                        </div>
+
+                        <!-- Continue Button -->
+                        <button type="submit" [disabled]="step1Form.invalid"
+                            class="w-full py-4 bg-primary text-white font-semibold rounded-xl hover:bg-opacity-90 transition-all duration-300 disabled:bg-gray-300 disabled:cursor-not-allowed mt-6">
+                            Continue to Personal Details →
+                        </button>
+                    </div>
+
+                }
+
+                <!-- Step 2: Personal Information & Exam Selection -->
+                @if (currentStep === 2) {
+                    <div class="space-y-6">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900 mb-2">Tell us more about yourself</h2>
+                            <p class="text-gray-600">This helps us personalize your study experience</p>
+                        </div>
+
+                        <!-- Year of Birth -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-900 mb-2">Year of Birth</label>
+                            <div class="relative">
+                                <select formControlName="yearOfBirth"
+                                    [class.border-red-500]="step2Controls['yearOfBirth'].invalid && step2Controls['yearOfBirth'].touched"
+                                    class="w-full pl-12 pr-10 py-3.5 border-2 border-gray-200 rounded-xl focus:border-primary focus:outline-none appearance-none bg-white text-gray-900">
+                                    <option value="" disabled>Select your birth year</option>
+                                    @for (year of years; track year) {
+                                        <option [value]="year">{{ year }}</option>
+                                    }
+                                </select>
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">▼</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-2">We use this to personalize your study recommendations</p>
+                            @if (step2Controls['yearOfBirth'].invalid && step2Controls['yearOfBirth'].touched) {
+                                <p class="text-xs text-red-600 mt-1">Year of birth is required</p>
+                            }
+                        </div>
+
+                        <!-- City -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-900 mb-2">City</label>
+                            <div class="relative">
+                                <input type="text" formControlName="city"
+                                    placeholder="Enter your city"
+                                    [class.border-red-500]="step2Controls['city'].invalid && step2Controls['city'].touched"
+                                    class="w-full pl-12 pr-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-primary focus:outline-none text-gray-900 placeholder-gray-400">
+                            </div>
+                            <p class="text-sm text-gray-500 mt-2">e.g., Lagos, Abuja, Port Harcourt</p>
+                            @if (step2Controls['city'].invalid && step2Controls['city'].touched) {
+                                <p class="text-xs text-red-600 mt-1">
+                                    @if (step2Controls['city'].errors?.['required']) {
+                                        City is required
+                                    }
+                                    @if (step2Controls['city'].errors?.['minlength']) {
+                                        City must be at least 2 characters
+                                    }
+                                </p>
+                            }
+                        </div>
+
+                        <!-- Country -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-900 mb-2">Country</label>
+                            <div class="relative">
+                                <select formControlName="country"
+                                    [class.border-red-500]="step2Controls['country'].invalid && step2Controls['country'].touched"
+                                    class="w-full pl-12 pr-10 py-3.5 border-2 border-gray-200 rounded-xl focus:border-primary focus:outline-none appearance-none bg-white text-gray-900">
+                                    <option value="Nigeria">Nigeria</option>
+                                    <option value="Ghana">Ghana</option>
+                                    <option value="Kenya">Kenya</option>
+                                    <option value="South Africa">South Africa</option>
+                                </select>
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">▼</span>
+                            </div>
+                        </div>
+
+                        <!-- School Name -->
+                        @if (displaySchoolName) {
+                        <div class="relative">
+                            <label class="block text-sm font-semibold text-gray-900 mb-2">
+                                School Name
+                                @if (step2Controls['country'].value?.toLowerCase() !== 'nigeria' || step2Controls['city'].value?.toLowerCase() !== 'ogbomoso') {
+                                    <span class="text-xs text-gray-500 font-normal">(Optional)</span>
+                                }
+                            </label>
+                            
+                            <!-- Custom Searchable Dropdown -->
+                            <div class="relative">
+                                <!-- Dropdown Trigger -->
+                                <button type="button" (click)="toggleSchoolDropdown()"
+                                    [class.border-red-500]="step2Controls['schoolName'].invalid && step2Controls['schoolName'].touched"
+                                    class="w-full pl-12 pr-10 py-3.5 border-2 border-gray-200 rounded-xl focus:border-primary focus:outline-none appearance-none bg-white text-gray-900 text-left">
+                                    <span [class.text-gray-400]="!step2Controls['schoolName'].value">
+                                        {{ step2Controls['schoolName'].value || 'Select your school (if applicable)' }}
+                                    </span>
+                                </button>
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">▼</span>
+
+                                <!-- Dropdown Panel -->
+                                @if (schoolDropdownOpen) {
+                                    <div class="absolute z-50 w-full mt-2 bg-white border-2 border-gray-200 rounded-xl shadow-lg max-h-80 overflow-hidden">
+                                        <!-- Search Input Inside Dropdown -->
+                                        <div class="p-3 border-b border-gray-200 sticky top-0 bg-white">
+                                            <div class="relative">
+                                                <input type="text" [(ngModel)]="schoolSearch" [ngModelOptions]="{standalone: true}"
+                                                    placeholder="Search schools..."
+                                                    (click)="$event.stopPropagation()"
+                                                    class="w-full pl-9 pr-4 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:outline-none text-gray-900 placeholder-gray-400 text-sm">
+                                                <div class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- School List -->
+                                        <div class="max-h-60 overflow-y-auto">
+                                            @if (filteredSchools.length === 0) {
+                                                <div class="px-4 py-8 text-center text-gray-500 text-sm">
+                                                    No schools match your search
+                                                </div>
+                                            } @else {
+                                                @for (school of filteredSchools; track school.name) {
+                                                    <button type="button" (click)="selectSchool(school.name)"
+                                                        [class.bg-blue-50]="step2Controls['schoolName'].value === school.name"
+                                                        class="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors text-sm text-gray-900 border-b border-gray-100 last:border-b-0">
+                                                        {{ school.name }}
+                                                        @if (step2Controls['schoolName'].value === school.name) {
+                                                            <span class="float-right text-primary">✓</span>
+                                                        }
+                                                    </button>
+                                                }
+                                            }
+                                        </div>
+
+                                        <!-- Results Count -->
+                                        <div class="px-4 py-2 border-t border-gray-200 bg-gray-50 text-xs text-gray-600 text-center">
+                                            {{ filteredSchools.length }} school(s) found
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            
+                            <!-- Manual Entry Option -->
+                            <div class="mt-4">
+                                <p class="text-sm text-gray-600 mb-2">Can't find your school name? Type it here:</p>
+                                <div class="relative">
+                                    <input type="text" formControlName="schoolName"
+                                        placeholder="Type your school name manually"
+                                        [class.border-red-500]="step2Controls['schoolName'].invalid && step2Controls['schoolName'].touched"
+                                        class="w-full pl-12 pr-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-primary focus:outline-none text-gray-900 placeholder-gray-400">
+                                    <div class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            @if (step2Controls['schoolName'].invalid && step2Controls['schoolName'].touched) {
+                                <p class="text-xs text-red-600 mt-1">
+                                    School name is required for students in Ogbomoso, Nigeria
+                                </p>
+                            }
+                            @if (step2Controls['country'].value?.toLowerCase() === 'nigeria' && step2Controls['city'].value?.toLowerCase() === 'ogbomoso') {
+                                <p class="text-xs text-gray-500 mt-1">
+                                    Required: Select your school from the list or enter manually
+                                </p>
+                            }
+                        </div>
+
+                        
+
+                        <!-- Click Outside to Close -->
+                        @if (schoolDropdownOpen) {
+                            <div class="fixed inset-0 z-40" (click)="closeSchoolDropdown()"></div>
+                        }
+                    }
+
+                        <div class="pt-4">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Which exam are you preparing for?</h3>
+    
+                        <!-- Exam Options -->
+                        <div class="space-y-4">
+    
+                            @for (exam of examOptions; track exam.id) {
+                            <div (click)="toggleExam(exam.id)"
+                                class="border-2 rounded-xl p-5 cursor-pointer transition-all duration-200"
+                                [class.border-primary]="isExamSelected(exam.id)"
+                                [class.bg-blue-50]="isExamSelected(exam.id)"
+                                [class.border-gray-200]="!isExamSelected(exam.id)">
+                                <div class="flex items-start gap-4">
+                                    <div class="flex-shrink-0 w-5 h-5 border-2 rounded mt-1 flex items-center justify-center transition-all"
+                                        [class.border-primary]="isExamSelected(exam.id)"
+                                        [class.bg-primary]="isExamSelected(exam.id)"
+                                        [class.border-gray-400]="!isExamSelected(exam.id)">
+                                        @if (isExamSelected(exam.id)) {
+                                            <span class="text-white text-xs">✓</span>
+                                        }
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <h3 class="text-base font-bold text-gray-900">{{ exam.name }}</h3>
+                                            @if (exam.badge) {
+                                                <span class="bg-secondary text-primary text-xs font-semibold px-2 py-0.5 rounded">
+                                                    {{ exam.badge }}
+                                                </span>
+                                            }
+                                        </div>
+                                        <p class="text-sm text-gray-600">{{ exam.description }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            }
+    
+                        </div>
+    
+                            <div class="flex items-start gap-2 text-sm text-gray-600 pl-1 mt-2">
+                                <span class="text-blue-500">ℹ️</span>
+                                <span>You can select multiple exams</span>
+                            </div>
+                            @if (examsFormArray.invalid && examsFormArray.touched) {
+                                <p class="text-xs text-red-600 mt-2">Please select at least one exam</p>
+                            }
+                        </div>
+    
+                        <!-- Navigation Buttons -->
+                        <div class="flex gap-4 mt-8">
+                            <button type="button" (click)="previousStep()"
+                                class="flex-1 py-4 border-2 border-gray-300 text-gray-700 font-semibold rounded-xl hover:border-gray-400 transition-all duration-200">
+                                ← Back
+                            </button>
+                            <button type="submit" [disabled]="step2Form.invalid"
+                                class="flex-1 py-4 bg-primary text-white font-semibold rounded-xl hover:bg-opacity-90 transition-all duration-200 disabled:bg-gray-300 disabled:cursor-not-allowed">
+                                Complete Registration
+                            </button>
+                        </div>
+                    </div>
+                }
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center">
+            <p class="text-sm text-gray-600 mb-4">© 2026 Edozzier. All rights reserved.</p>
+            <div class="flex justify-center gap-6 text-sm text-gray-600">
+                <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+                <a href="#" class="hover:text-primary transition-colors">Contact Support</a>
+            </div>
+        </div>
+    </div>
+</div>

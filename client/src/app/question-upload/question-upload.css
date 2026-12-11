@@ -1,0 +1,100 @@
+/* Question Upload Component Styles */
+
+/* Smooth transitions */
+form > div {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom select styling */
+select option {
+  padding: 10px;
+}
+
+/* Hover effect for drop zone */
+.cursor-pointer:hover {
+  transform: scale(1.01);
+  transition: all 0.2s ease-in-out;
+}
+
+/* Custom dropdown animations */
+.absolute.z-50 {
+  animation: dropdownSlide 0.15s ease-out;
+}
+
+@keyframes dropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Custom scrollbar for subject list */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+  border: 2px solid #f1f5f9;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Search input focus ring */
+#subjectSearch:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Dropdown button hover effect */
+button[type="button"]:has(> span) {
+  position: relative;
+}
+
+/* Subject item selection effect */
+button.bg-blue-50 {
+  border-left: 3px solid rgb(59 130 246);
+}
+
+/* Smooth checkbox animation */
+@keyframes checkIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+button .text-primary svg {
+  animation: checkIn 0.2s ease-out;
+}

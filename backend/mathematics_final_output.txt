@@ -1,0 +1,122 @@
+Number bases:
+- operations in different number bases from 2 to 10
+- conversion from one base to another including fractional parts
+
+Fractions, Decimals, Approximations and Percentages:
+- fractions and decimals
+- significant figures
+- decimal places
+- percentage errors
+- simple interest
+- profit and loss percent
+- ratio, proportion and rate
+- shares and valued added tax (VAT)
+
+Indices, Logarithms and Surds:
+- laws of indices
+- equations involving indices
+- standard form
+- laws of logarithm
+- logarithm of any positive number to a given base
+- change of bases in logarithm and application
+- relationship between indices and logarithm
+- Surds
+
+Sets:
+- types of sets
+- algebra of sets
+- Venn diagrams and their applications
+
+Polynomials:
+- change of subject of formula
+- multiplication and division of polynomials
+- factorization of polynomials of degree not exceeding 3
+- roots of polynomials not exceeding degree 3
+- factor and remainder theorems
+- simultaneous equations including one linear one quadratic
+- graphs of polynomials of degree not greater than 3
+
+Variation:
+- direct
+- inverse
+- joint
+- partial
+- percentage increase and decrease
+
+Inequalities:
+- analytical and graphical solutions of linear inequalities
+- quadratic inequalities with integral roots only
+
+Progression:
+- nth term of a progression
+- sum of A. P. and G. P.
+
+Binary Operations:
+- properties of closure, commutativity, associativity and distributivity
+- identity and inverse elements (simple cases only)
+
+Matrices and Determinants:
+- algebra of matrices not exceeding 3 x 3
+- determinants of matrices not exceeding 3 x 3
+- inverses of 2 x 2 matrices
+
+Euclidean Geometry:
+- Properties of angles and lines
+- Polygons: triangles, quadrilaterals and general polygons
+- Circles: angle properties, cyclic quadrilaterals and intersecting chords
+- construction
+
+Mensuration:
+- lengths and areas of plane geometrical figures
+- lengths of arcs and chords of a circle
+- Perimeters and areas of sectors and segments of circles
+- surface areas and volumes of simple solids and composite figures
+- the earth as a sphere: longitudes and latitudes
+
+Loci:
+- locus in 2 dimensions based on geometric principles relating to lines and curves
+
+Coordinate Geometry:
+- midpoint and gradient of a line segment
+- distance between two points
+- parallel and perpendicular lines
+- equations of straight lines
+
+Trigonometry:
+- trigonometrical ratios of angles
+- angles of elevation and depression
+- bearings
+- areas and solutions of triangle
+- graphs of sine and cosine
+- sine and cosine formulae
+
+Differentiation:
+- limit of a function
+- differentiation of explicit algebraic and simple trigonometrical functions (sine, cosine and tangent)
+
+Application of differentiation:
+- rate of change
+- maxima and minima
+
+Integration:
+- integration of explicit algebraic and simple trigonometrical functions
+- area under the curve
+
+Representation of data:
+- frequency distribution
+- histogram, bar chart and pie chart
+
+Measures of Location:
+- mean, mode and median of ungrouped and grouped data (simple cases only)
+- cumulative frequency
+
+Measures of Dispersion:
+- range, mean deviation, variance and standard deviation
+
+Permutation and Combination:
+- Linear and circular arrangements
+- Arrangements involving repeated objects
+
+Probability:
+- experimental probability (tossing of coin, throwing of a dice etc)
+- Addition and multiplication of probabilities (mutual and independent cases)

@@ -1,0 +1,346 @@
+<app-dashboard-navbar></app-dashboard-navbar>
+
+<div class="min-h-screen bg-gray-50 pt-20 pb-6">
+  @if (testResult(); as result) {
+    <div class="container mx-auto px-4 max-w-6xl">
+      
+      <!-- Header -->
+      <div class="mb-6 mt-4">
+        <div class="flex items-center gap-3 mb-3">
+          <a routerLink="/dashboard" class="text-primary hover:text-primary/80 flex items-center text-sm font-semibold">
+            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+            </svg>
+            Back to Dashboard
+          </a>
+        </div>
+        <h1 class="text-2xl font-bold text-gray-900 flex items-center mt-4">
+          <svg class="w-6 h-6 mr-3 text-primary text-center" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          Test Completed - {{ result.examType }}
+        </h1>
+        <p class="text-sm text-gray-600 mt-1">{{ result.subjects.join(', ') }}</p>
+      </div>
+
+      <!-- Score Overview -->
+      <div class="bg-white rounded-xl shadow border border-gray-200 p-6 mb-6">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <div class="text-center">
+            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-2">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+            </div>
+            <p class="text-xs text-gray-500 mb-1">Score</p>
+            <p class="text-2xl font-bold text-primary">{{ result.percentage }}%</p>
+          </div>
+
+          <div class="text-center">
+            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+              <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <p class="text-xs text-gray-500 mb-1">Correct</p>
+            <p class="text-2xl font-bold text-green-600">{{ result.correctAnswers }}</p>
+          </div>
+
+          <div class="text-center">
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+              <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </div>
+            <p class="text-xs text-gray-500 mb-1">Wrong</p>
+            <p class="text-2xl font-bold text-red-600">{{ result.wrongAnswers }}</p>
+          </div>
+
+          <div class="text-center">
+            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+              <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+              </svg>
+            </div>
+            <p class="text-xs text-gray-500 mb-1">Total</p>
+            <p class="text-2xl font-bold text-gray-900">{{ result.totalQuestions }}</p>
+          </div>
+
+          <!-- <div class="text-center">
+            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+              <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <p class="text-xs text-gray-500 mb-1">Duration</p>
+            <p class="text-2xl font-bold text-purple-600">{{ result.durationUsed }}m</p>
+          </div> -->
+        </div>
+      </div>
+
+      <!-- Question Review Preview -->
+      <div class="bg-white rounded-xl shadow border border-gray-200 mb-6">
+        <div class="p-6 border-b border-gray-200">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-bold text-gray-900">Question Review</h2>
+              <p class="text-sm text-gray-600 mt-0.5">Review all {{ result.questions.length }} questions and answers</p>
+            </div>
+            <button 
+              (click)="toggleQuestionReview()"
+              class="text-primary hover:text-primary/80 flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg hover:bg-primary/5 transition-colors">
+              <span>{{ showQuestionReview() ? 'Hide Details' : 'View Details' }}</span>
+              <svg class="w-5 h-5 transform transition-transform" [ngClass]="{'rotate-180': showQuestionReview()}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Preview of first 3 questions -->
+        @if (!showQuestionReview()) {
+          <div class="p-6 space-y-4">
+            @for (question of result.questions.slice(0, 3); track $index) {
+              <div 
+                (click)="viewQuestion($index)"
+                class="flex items-start gap-3 p-4 rounded-lg border-2 transition-colors cursor-pointer hover:shadow-md" [ngClass]="{
+                'border-green-200 bg-green-50/50 hover:bg-green-50': question.isCorrect,
+                'border-red-200 bg-red-50/50 hover:bg-red-50': !question.isCorrect
+              }">
+                <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center" [ngClass]="{
+                  'bg-green-100': question.isCorrect,
+                  'bg-red-100': !question.isCorrect
+                }">
+                  @if (question.isCorrect) {
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  } @else {
+                    <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                  }
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="inline-block px-2 py-0.5 text-xs font-semibold rounded bg-gray-100 text-gray-700">
+                      {{ question.subject }}
+                    </span>
+                    <span class="text-xs text-gray-500">Question {{ $index + 1 }}</span>
+                  </div>
+                  <p class="text-sm text-gray-900 font-medium line-clamp-2" [innerHTML]="question.question"></p>
+                  <div class="mt-2 text-xs">
+                    <span class="text-gray-500">Your answer: </span>
+                    <span [ngClass]="question.userAnswer ? (question.isCorrect ? 'text-green-700 font-semibold' : 'text-red-700 font-semibold') : 'text-gray-600 font-semibold'">
+                      {{ question.userAnswer ? question.userAnswer.toUpperCase() : 'Not answered' }}
+                    </span>
+                    @if (!question.userAnswer || !question.isCorrect) {
+                      <span class="text-gray-500 ml-2">• Correct: </span>
+                      <span class="text-green-700 font-semibold">{{ question.correctAnswer.toUpperCase() }}</span>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+            @if (result.questions.length > 3) {
+              <div class="text-center pt-2">
+                <button 
+                  (click)="toggleQuestionReview()"
+                  class="text-sm text-primary hover:text-primary/80 font-semibold">
+                  View all {{ result.questions.length }} questions →
+                </button>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Full Question Review -->
+        @if (showQuestionReview()) {
+          <!-- Mobile View: Single Question with Navigation -->
+          <div class="md:hidden">
+            @if (result.questions[currentQuestionIndex()]; as question) {
+              <div class="p-4 space-y-4">
+                <!-- Question Navigation Header -->
+                <div class="flex items-center justify-between pb-3 border-b border-gray-200">
+                  <span class="text-sm font-semibold text-gray-700">
+                    Question {{ currentQuestionIndex() + 1 }} of {{ result.questions.length }}
+                  </span>
+                  <div class="flex items-center gap-2">
+                    <button 
+                      (click)="previousQuestion()"
+                      [disabled]="currentQuestionIndex() === 0"
+                      class="p-2 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                      [ngClass]="currentQuestionIndex() === 0 ? 'bg-gray-100 text-gray-400' : 'bg-primary/10 text-primary hover:bg-primary/20'">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                      </svg>
+                    </button>
+                    <button 
+                      (click)="nextQuestion()"
+                      [disabled]="currentQuestionIndex() === result.questions.length - 1"
+                      class="p-2 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                      [ngClass]="currentQuestionIndex() === result.questions.length - 1 ? 'bg-gray-100 text-gray-400' : 'bg-primary/10 text-primary hover:bg-primary/20'">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Question Content -->
+                <div class="border-2 rounded-lg p-4 transition-colors" [ngClass]="{
+                  'border-green-200 bg-green-50/30': question.isCorrect,
+                  'border-red-200 bg-red-50/30': !question.isCorrect
+                }">
+                  <div class="flex items-start justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-block px-2.5 py-1 text-xs font-semibold rounded" [ngClass]="{
+                        'bg-green-100 text-green-800': question.isCorrect,
+                        'bg-red-100 text-red-800': !question.isCorrect
+                      }">
+                        {{ question.subject }}
+                      </span>
+                    </div>
+                    @if (question.isCorrect) {
+                      <svg class="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                      </svg>
+                    } @else {
+                      <svg class="w-6 h-6 text-red-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                      </svg>
+                    }
+                  </div>
+
+                  <p class="text-gray-900 font-medium mb-4" [innerHTML]="question.question"></p>
+
+                  <div class="space-y-2">
+                    @for (option of question.options; track option.id) {
+                      <div class="p-3 rounded-lg transition-colors" [ngClass]="{
+                        'bg-green-100 border-2 border-green-500': option.id === question.correctAnswer,
+                        'bg-red-100 border-2 border-red-500': !question.isCorrect && option.id === question.userAnswer,
+                        'bg-white border border-gray-200': option.id !== question.correctAnswer && option.id !== question.userAnswer
+                      }">
+                        <div class="flex items-start justify-between gap-3">
+                          <span class="text-sm text-gray-800">
+                            <span class="font-bold">{{ option.id ? option.id.toUpperCase() : option.id }}.</span> {{ option.text }}
+                          </span>
+                          @if (option.id === question.correctAnswer) {
+                            <span class="text-xs font-semibold text-green-700 whitespace-nowrap">✓ Correct</span>
+                          }
+                          @if (!question.isCorrect && option.id === question.userAnswer) {
+                            <span class="text-xs font-semibold text-red-700 whitespace-nowrap">Your answer</span>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+
+                  @if (!question.userAnswer) {
+                    <div class="mt-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <p class="text-sm font-semibold text-yellow-800">⚠️ You did not answer this question</p>
+                      <p class="text-xs text-gray-700 mt-1">
+                        The correct answer is: <span class="font-bold text-green-700">{{ question.correctAnswer ? question.correctAnswer.toUpperCase() : 'N/A' }}</span>
+                      </p>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Desktop View: All Questions Scrollable -->
+          <div class="hidden md:block p-6 space-y-4 max-h-[600px] overflow-y-auto">
+            @for (question of result.questions; track $index) {
+              <div class="border-2 rounded-lg p-4 transition-colors" [ngClass]="{
+                'border-green-200 bg-green-50/30': question.isCorrect,
+                'border-red-200 bg-red-50/30': !question.isCorrect
+              }">
+                <div class="flex items-start justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="inline-block px-2.5 py-1 text-xs font-semibold rounded" [ngClass]="{
+                      'bg-green-100 text-green-800': question.isCorrect,
+                      'bg-red-100 text-red-800': !question.isCorrect
+                    }">
+                      {{ question.subject }}
+                    </span>
+                    <span class="text-sm font-medium text-gray-700">Question {{ $index + 1 }}</span>
+                  </div>
+                  @if (question.isCorrect) {
+                    <svg class="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  } @else {
+                    <svg class="w-6 h-6 text-red-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                  }
+                </div>
+
+                <p class="text-gray-900 font-medium mb-4" [innerHTML]="question.question"></p>
+
+                <div class="space-y-2">
+                  @for (option of question.options; track option.id) {
+                    <div class="p-3 rounded-lg transition-colors" [ngClass]="{
+                      'bg-green-100 border-2 border-green-500': option.id === question.correctAnswer,
+                      'bg-red-100 border-2 border-red-500': !question.isCorrect && option.id === question.userAnswer,
+                      'bg-white border border-gray-200': option.id !== question.correctAnswer && option.id !== question.userAnswer
+                    }">
+                      <div class="flex items-start justify-between gap-3">
+                        <span class="text-sm text-gray-800">
+                          <span class="font-bold">{{ option.id ? option.id.toUpperCase() : option.id }}.</span> {{ option.text }}
+                        </span>
+                        @if (option.id === question.correctAnswer) {
+                          <span class="text-xs font-semibold text-green-700 whitespace-nowrap">✓ Correct</span>
+                        }
+                        @if (!question.isCorrect && option.id === question.userAnswer) {
+                          <span class="text-xs font-semibold text-red-700 whitespace-nowrap">Your answer</span>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+
+                @if (!question.userAnswer) {
+                  <div class="mt-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <p class="text-sm font-semibold text-yellow-800">⚠️ You did not answer this question</p>
+                    <p class="text-xs text-gray-700 mt-1">
+                      The correct answer is: <span class="font-bold text-green-700">{{ question.correctAnswer ? question.correctAnswer.toUpperCase() : 'N/A' }}</span>
+                    </p>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button 
+          (click)="retakeTest()"
+          class="px-8 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-semibold flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          Take Another Test
+        </button>
+        <button 
+          (click)="goToDashboard()"
+          class="px-8 py-3 bg-white border-2 border-gray-200 text-gray-700 rounded-lg hover:border-primary hover:text-primary transition-colors font-semibold flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          Back to Dashboard
+        </button>
+      </div>
+
+      @if (isSubmitting()) {
+        <div class="fixed top-24 right-4 bg-primary/10 border border-primary/20 text-primary px-4 py-2 rounded-lg shadow-lg flex items-center gap-2">
+          <div class="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-primary"></div>
+          Saving results...
+        </div>
+      }
+    </div>
+  }
+</div>

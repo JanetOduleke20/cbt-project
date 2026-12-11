@@ -1,0 +1,79 @@
+<nav class="bg-primary shadow-lg fixed w-full top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-14">
+      <!-- Logo with Admin Badge -->
+      <a routerLink="/question-upload" class="flex items-center space-x-3 text-white hover:opacity-80 transition-opacity">
+        <span class="text-lg font-bold">
+          EDOZZIER
+        </span>
+        <span class="bg-secondary text-gray-900 text-xs font-bold px-2 py-0.5 rounded">
+          ADMIN
+        </span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <ul class="hidden md:flex items-center space-x-4 text-sm">
+        <li><a routerLink="/question-upload" routerLinkActive="text-secondary" class="text-white hover:text-secondary transition-colors">Upload Questions</a></li>
+        <li><a routerLink="/dashboard" class="text-white/70 hover:text-white transition-colors">User Dashboard</a></li>
+        
+        <!-- Admin Info -->
+        <li class="flex items-center space-x-2 pl-4 border-l border-white/30">
+          <div class="flex items-center space-x-2">
+            <div class="w-7 h-7 bg-secondary rounded-full flex items-center justify-center text-gray-900 font-semibold text-xs">
+              {{ currentUser?.full_name?.charAt(0).toUpperCase() || 'A' }}
+            </div>
+            <span class="text-white text-sm">{{ currentUser?.full_name || 'Admin' }}</span>
+          </div>
+          <button (click)="logout()" class="text-white hover:text-secondary transition-colors text-xs font-medium px-2.5 py-1 border border-white/30 rounded hover:border-secondary">
+            Logout
+          </button>
+        </li>
+      </ul>
+
+      <!-- Mobile Menu Button -->
+      <button 
+        (click)="toggleMenu()" 
+        class="md:hidden text-white focus:outline-none relative w-6 h-6"
+        [attr.aria-expanded]="menuOpen"
+        aria-label="Toggle menu">
+        <span class="absolute top-0 left-0 w-full h-0.5 bg-white transform transition-all duration-300"
+              [class.rotate-45]="menuOpen"
+              [class.translate-y-2.5]="menuOpen"></span>
+        <span class="absolute top-2.5 left-0 w-full h-0.5 bg-white transition-all duration-300"
+              [class.opacity-0]="menuOpen"></span>
+        <span class="absolute top-5 left-0 w-full h-0.5 bg-white transform transition-all duration-300"
+              [class.-rotate-45]="menuOpen"
+              [class.-translate-y-2.5]="menuOpen"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="md:hidden overflow-hidden transition-all duration-300 ease-in-out"
+         [class.max-h-[500px]]="menuOpen"
+         [class.max-h-0]="!menuOpen">
+      <ul class="py-3 space-y-2 text-sm">
+        <!-- Admin Info -->
+        <li class="pb-2 border-b border-white/20">
+          <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center text-gray-900 font-semibold text-xs">
+              {{ currentUser?.full_name?.charAt(0).toUpperCase() || 'A' }}
+            </div>
+            <div class="text-white">
+              <div class="font-medium text-sm">{{ currentUser?.full_name || 'Admin' }}</div>
+              <div class="text-xs text-white/70">{{ currentUser?.email || '' }}</div>
+            </div>
+          </div>
+        </li>
+        
+        <li><a routerLink="/question-upload" (click)="toggleMenu()" routerLinkActive="text-secondary" class="block text-white hover:text-secondary transition-colors py-1.5">Upload Questions</a></li>
+        <li><a routerLink="/dashboard" (click)="toggleMenu()" class="block text-white/70 hover:text-white transition-colors py-1.5">User Dashboard</a></li>
+        
+        <li class="pt-2 border-t border-white/20">
+          <button (click)="logout()" class="w-full text-left text-white hover:text-secondary transition-colors py-1.5 font-medium">
+            Logout
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

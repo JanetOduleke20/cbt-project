@@ -1,0 +1,21 @@
+/* Dashboard specific styles */
+:host {
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+/* Ensure smooth transitions */
+* {
+  transition-property: background-color, border-color, color;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Force visibility for debugging */
+.space-y-6 {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
